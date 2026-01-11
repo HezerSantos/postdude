@@ -1,0 +1,10 @@
+server/node_modules
+client/node_modules
+client/dist
+server/dist
+client/.env
+server/.env
+go-server/.env
+**/.env
+node_modules
+**/tmp/
