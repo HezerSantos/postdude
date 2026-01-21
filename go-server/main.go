@@ -6,7 +6,7 @@ import (
 	"go-server/handlers/csrf"
 	"go-server/middleware"
 	"go-server/middleware/verify"
-	"go-server/services/db"
+	// "go-server/services/db"
 	"log"
 	"net/http"
 	"os"
@@ -30,8 +30,8 @@ func main() {
 		port = "8080"
 	}
 
-	db.Connect()
-	db.Migrate()
+	// db.Connect()
+	// db.Migrate()
 	
 	mux := http.NewServeMux()
 

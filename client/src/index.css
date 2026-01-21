@@ -6,6 +6,8 @@
 #root{
   overflow: hidden;
   position: relative;
+
+  --background-primary: #282828;
 }
 
 
