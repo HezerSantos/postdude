@@ -6,6 +6,7 @@ import { FaPlus } from "react-icons/fa6";
 interface RequestTabType {
     id: string,
     method: string,
+    params: {key: string | null, value: string | null}[]
     name?: string,
 }
 
@@ -23,7 +24,8 @@ const addNewRequestTab = (setRequestTabs: React.Dispatch<SetStateAction<Map<stri
         const newId = crypto.randomUUID()
         const newRequest = {
             id: newId,
-            method: "GET"
+            method: "GET",
+            params: [{key: null, value: null}]
         }
         newRequestTabMap.set(newId, newRequest)
         return newRequestTabMap

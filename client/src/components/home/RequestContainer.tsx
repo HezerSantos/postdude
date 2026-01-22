@@ -1,10 +1,13 @@
 import TitleContainer from "./TitleContainer"
-import React, { SetStateAction } from "react"
+import React, { SetStateAction, useState } from "react"
 import UrlBar from "./UrlBar"
+import RequestNavigation from "./RequestNavigation"
+import ParamsContainer from "./ParamsContainer"
 
 interface RequestTabType {
     id: string,
     method: string,
+    params: {key: string | null, value: string | null}[]
     name?: string,
 }
 
@@ -14,6 +17,7 @@ interface RequestContainerProps {
     setRequestTabs: React.Dispatch<SetStateAction<Map<string, RequestTabType>>>
 }
 const RequestContainer: React.FC<RequestContainerProps> = ({requestTabs, selectedRequest, setRequestTabs}) => {
+    const [ selectedContainer, setSelectedContainer ] = useState("params")
     return(
         <>
             <section className="page-section">
@@ -24,6 +28,15 @@ const RequestContainer: React.FC<RequestContainerProps> = ({requestTabs, selecte
                         setRequestTabs={setRequestTabs}
                     />
                     <UrlBar 
+                        requestTabs={requestTabs}
+                        selectedRequest={selectedRequest}
+                        setRequestTabs={setRequestTabs}
+                    />
+                    <RequestNavigation 
+                        selectedRequestContainer={selectedContainer}
+                        setSelectedRequestContainer={setSelectedContainer}
+                    />
+                    <ParamsContainer 
                         requestTabs={requestTabs}
                         selectedRequest={selectedRequest}
                         setRequestTabs={setRequestTabs}

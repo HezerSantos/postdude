@@ -170,3 +170,49 @@
         }
     }
 }
+
+.request-navigation{
+    display: flex;
+    gap: 1rem;
+
+    & > button {
+        color: rgba(183, 183, 183, 0.668);
+        background-color: transparent;
+        border: none;
+        padding-bottom: .5rem;
+    }
+}
+
+.selected-container {
+    border-bottom: 1px solid orangered !important;
+    color: white !important;
+}
+
+.params-header, .params-row{
+    display: flex;
+    border: 1.5px solid rgba(145, 145, 145, 0.415);
+    border-radius: .25rem;
+    & > div:first-of-type{
+        width: 3rem;
+        border-right: 1.5px solid rgba(145, 145, 145, 0.415);
+        padding-block: .5rem;
+    }
+    & > div:not(:first-of-type) {
+        padding-left: 1rem;
+        width: 100%;
+        max-width: 15rem;
+        color: rgba(183, 183, 183, 0.778);
+        font-size: .9rem;
+        padding-block: .5rem;
+        border-right: 1.5px solid rgba(145, 145, 145, 0.415);
+    }
+}
+
+.params-row{
+    border-top: none;
+    & > div > input {
+        background-color: transparent;
+        border: none;
+        color: rgba(183, 183, 183, 0.778);
+    }
+}

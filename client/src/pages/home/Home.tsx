@@ -6,14 +6,15 @@ import RequestContainer from "../../components/home/RequestContainer";
 interface RequestTabType {
     id: string,
     method: string,
+    params: {key: string | null, value: string | null}[]
     name?: string,
 }
 
 const req = new Map([
-  ["1", { id: "1", method: "GET", name: "Untitled Request" }],
-  ["2", { id: "2", method: "POST", name: "Untitled Request" }],
-  ["3", { id: "3", method: "PUT", name: "Untitled Request" }],
-  ["4", { id: "4", method: "DELETE", name: "Untitled Request" }],
+  ["1", { id: "1", method: "GET", name: "Untitled Request", params: [{key: null, value: null}] }],
+  ["2", { id: "2", method: "POST", name: "Untitled Request", params: [{key: null, value: null}] }],
+  ["3", { id: "3", method: "PUT", name: "Untitled Request", params: [{key: null, value: null}] }],
+  ["4", { id: "4", method: "DELETE", name: "Untitled Request", params: [{key: null, value: null}] }],
 ]);
 
 
@@ -21,11 +22,11 @@ const Home: React.FC = () => {
     const [ requestTabs, setRequestTabs ] = useState<Map<string, RequestTabType>>(req)
     const [ selectedRequest, setSelectedRequest ] = useState<string>("")
 
-    // useEffect(() => {
-    //     if(requestTabs.size) {
-    //         setSelectedRequest([...requestTabs][requestTabs.size - 1][1].id)
-    //     }
-    // }, [requestTabs])
+    useEffect(() => {
+        if(requestTabs.size) {
+            setSelectedRequest([...requestTabs][requestTabs.size - 1][1].id)
+        }
+    }, [])
     return(
         <>
             <main className="postdude-main">

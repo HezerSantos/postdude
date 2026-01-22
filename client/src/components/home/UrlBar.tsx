@@ -3,6 +3,7 @@ import React, { ChangeEvent, SetStateAction } from "react"
 interface RequestTabType {
     id: string,
     method: string,
+    params: {key: string | null, value: string | null}[]
     name?: string,
 }
 
@@ -21,6 +22,7 @@ const updateRequestMethod = (e: ChangeEvent<HTMLSelectElement>, selectedRequest:
             const newRequestData = {
                 id: selectedRequestData.id,
                 method: e.target.value,
+                params: selectedRequestData.params,
                 name: selectedRequestData.name
             }
 
