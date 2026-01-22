@@ -21,11 +21,11 @@ const Home: React.FC = () => {
     const [ requestTabs, setRequestTabs ] = useState<Map<string, RequestTabType>>(req)
     const [ selectedRequest, setSelectedRequest ] = useState<string>("")
 
-    useEffect(() => {
-        if(requestTabs.size) {
-            setSelectedRequest([...requestTabs][requestTabs.size - 1][1].id)
-        }
-    }, [requestTabs])
+    // useEffect(() => {
+    //     if(requestTabs.size) {
+    //         setSelectedRequest([...requestTabs][requestTabs.size - 1][1].id)
+    //     }
+    // }, [requestTabs])
     return(
         <>
             <main className="postdude-main">

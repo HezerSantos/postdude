@@ -1,5 +1,6 @@
 import TitleContainer from "./TitleContainer"
 import React, { SetStateAction } from "react"
+import UrlBar from "./UrlBar"
 
 interface RequestTabType {
     id: string,
@@ -18,6 +19,11 @@ const RequestContainer: React.FC<RequestContainerProps> = ({requestTabs, selecte
             <section className="page-section">
                 <div className="page-section__child request-container">
                     <TitleContainer 
+                        requestTabs={requestTabs}
+                        selectedRequest={selectedRequest}
+                        setRequestTabs={setRequestTabs}
+                    />
+                    <UrlBar 
                         requestTabs={requestTabs}
                         selectedRequest={selectedRequest}
                         setRequestTabs={setRequestTabs}
