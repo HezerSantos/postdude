@@ -1,4 +1,5 @@
 import React, { ChangeEvent, SetStateAction, useEffect } from "react"
+import { BsTrash3 } from "react-icons/bs";
 const ParamsHeader: React.FC = () => {
     return(
         <>
@@ -73,10 +74,34 @@ const updateParamValue = (e: ChangeEvent<HTMLInputElement>, index: number, selec
         return newRequestTabMap
     })
 }
+
+const deleteParam =  (index: number, selectedRequest: string, setRequestTabs: React.Dispatch<SetStateAction<Map<string, RequestTabType>>>) => {
+    setRequestTabs(prev => {
+        const newRequestTabMap = new Map(prev)
+
+        const selectedRequestData = newRequestTabMap.get(selectedRequest)
+
+        if (selectedRequestData) {
+            const newParams = [...selectedRequestData.params]
+            newParams[index].key = null
+            newParams[index].value = null
+
+            const filteredParams = newParams.filter(param => (param.key || param.value))
+            const newRequestData = {
+                id: selectedRequestData.id,
+                method: selectedRequestData.method,
+                name: selectedRequestData.name,
+                params: filteredParams.length? filteredParams : [{key: null, value: null}]
+            }
+            newRequestTabMap.set(selectedRequest, newRequestData)
+        }
+        return newRequestTabMap
+    })
+}
 const ParamsRow: React.FC<ParamsRowProps> = ({index, paramKey, paramValue, selectedRequest, setRequestTabs}) => {
     return(
         <>
-        <div className="params-row">
+        <div className={`params-row ${(paramKey || paramValue)? "params-row-delete-true" : ""}`}>
             <div></div>
             <div>
                 <input 
@@ -94,6 +119,9 @@ const ParamsRow: React.FC<ParamsRowProps> = ({index, paramKey, paramValue, selec
                     onChange={(e) => updateParamValue(e, index, selectedRequest, setRequestTabs)}
                 />
             </div>
+            <button onClick={() => deleteParam(index, selectedRequest, setRequestTabs)}>
+                <BsTrash3 />
+            </button>
         </div>
         </>
     )
@@ -110,7 +138,7 @@ const ParamsContainer: React.FC<ParamsContainerProps> = ({requestTabs, selectedR
     const selectedRequestData = requestTabs.get(selectedRequest)
     useEffect(() => {
         const params = selectedRequestData?.params
-        if (params) {
+        if (params && params.length) {
             if (params[params.length-1].key || params[params.length-1].value) {
                 setRequestTabs(prev => {
                     const newRequestTabMap = new Map(prev)
