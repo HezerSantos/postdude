@@ -12,17 +12,15 @@ const updateRequestMethod = (e: ChangeEvent<HTMLSelectElement>, selectedRequest:
         const selectedRequestData = newRequestTabMap.get(selectedRequest)
 
         if (selectedRequestData) {
-            const newRequestData = {
-                id: selectedRequestData.id,
-                method: e.target.value,
-                params: selectedRequestData.params,
-                name: selectedRequestData.name
-            }
-
+            const newRequestData = {...selectedRequestData, ['method']: e.target.value}
             newRequestTabMap.set(selectedRequest, newRequestData)
         }
         return newRequestTabMap
     })
+}
+
+const sendRequest = (selectedRequest: string, requestTabs: Map<string, RequestTabType>) => {
+    console.log(requestTabs.get(selectedRequest))
 }
 const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequestTabs}) => {
 
@@ -41,7 +39,7 @@ const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequest
                         <input className="url-string" placeholder="Enter URL or paste text"/>
                     </div>
                 </div>
-                <button>
+                <button onClick={() => sendRequest(selectedRequest, requestTabs)}>
                     Send
                 </button>
             </div>
