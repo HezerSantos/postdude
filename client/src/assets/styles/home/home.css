@@ -188,7 +188,7 @@
     color: white !important;
 }
 
-.params-header, .params-row{
+.params-header, .params-row, .headers-header, .headers-row{
     display: flex;
     border: 1.5px solid rgba(145, 145, 145, 0.415);
     border-radius: .25rem;
@@ -208,7 +208,7 @@
     }
 }
 
-.params-row{
+.params-row, .headers-row{
     border-top: none;
     position: relative;
     & > div > input {
@@ -240,7 +240,7 @@
     }
 }
 
-.params-row-delete-true {
+.params-row-delete-true, .headers-row-delete-true {
     &:hover {
         & > button {
             display: block;

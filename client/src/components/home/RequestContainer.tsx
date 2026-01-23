@@ -3,6 +3,8 @@ import React, { SetStateAction, useState } from "react"
 import UrlBar from "./UrlBar"
 import RequestNavigation from "./RequestNavigation"
 import ParamsContainer from "./ParamsContainer"
+import HeadersContainer from "./HeadersContainer"
+import BodyContainer from "./BodyContainer"
 
 interface RequestContainerProps {
     requestTabs: Map<string, RequestTabType>
@@ -29,11 +31,27 @@ const RequestContainer: React.FC<RequestContainerProps> = ({requestTabs, selecte
                         selectedRequestContainer={selectedContainer}
                         setSelectedRequestContainer={setSelectedContainer}
                     />
-                    <ParamsContainer 
-                        requestTabs={requestTabs}
-                        selectedRequest={selectedRequest}
-                        setRequestTabs={setRequestTabs}
-                    />
+                    {selectedContainer === "params" && (
+                        <ParamsContainer 
+                            requestTabs={requestTabs}
+                            selectedRequest={selectedRequest}
+                            setRequestTabs={setRequestTabs}
+                        />
+                    )}
+                    {selectedContainer === "headers" && (
+                        <HeadersContainer 
+                            requestTabs={requestTabs}
+                            selectedRequest={selectedRequest}
+                            setRequestTabs={setRequestTabs}
+                        />
+                    )}
+                {selectedContainer === "body" && (
+                        <BodyContainer 
+                            requestTabs={requestTabs}
+                            selectedRequest={selectedRequest}
+                            setRequestTabs={setRequestTabs}
+                        />
+                    )}
                 </div>
             </section>
         </>

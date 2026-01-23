@@ -37,7 +37,9 @@ const updateParamKey = (e: ChangeEvent<HTMLInputElement>, index: number, selecte
                 id: selectedRequestData.id,
                 method: selectedRequestData.method,
                 name: selectedRequestData.name,
-                params: newParams
+                params: newParams,
+                headers: selectedRequestData.headers,
+                body: selectedRequestData.body
             }
             newRequestTabMap.set(selectedRequest, newRequestData)
         }
@@ -59,7 +61,9 @@ const updateParamValue = (e: ChangeEvent<HTMLInputElement>, index: number, selec
                 id: selectedRequestData.id,
                 method: selectedRequestData.method,
                 name: selectedRequestData.name,
-                params: newParams
+                params: newParams,
+                headers: selectedRequestData.headers,
+                body: selectedRequestData.body
             }
             newRequestTabMap.set(selectedRequest, newRequestData)
         }
@@ -75,7 +79,7 @@ const deleteParam =  (index: number, selectedRequest: string, setRequestTabs: Re
         const selectedRequestData = newRequestTabMap.get(selectedRequest)
 
         if (selectedRequestData) {
-            const newParams = [...selectedRequestData.params]
+            const newParams = [...selectedRequestData['params']]
             newParams[index].key = null
             newParams[index].value = null
 
@@ -84,7 +88,9 @@ const deleteParam =  (index: number, selectedRequest: string, setRequestTabs: Re
                 id: selectedRequestData.id,
                 method: selectedRequestData.method,
                 name: selectedRequestData.name,
-                params: filteredParams.length? filteredParams : [{key: null, value: null}]
+                params: filteredParams.length? filteredParams : [{key: null, value: null}],
+                headers: selectedRequestData.headers,
+                body: selectedRequestData.body
             }
             newRequestTabMap.set(selectedRequest, newRequestData)
         }
@@ -142,7 +148,9 @@ const ParamsContainer: React.FC<ParamsContainerProps> = ({requestTabs, selectedR
                             id: selectedRequest,
                             method: selectedRequestData.method,
                             params: [...selectedRequestData.params, {key: null, value: null}],
-                            name: selectedRequestData.name
+                            headers: selectedRequestData.headers,
+                            name: selectedRequestData.name,
+                            body: selectedRequestData.body
                         }
 
                         newRequestTabMap.set(selectedRequest, newRequestTabData)
