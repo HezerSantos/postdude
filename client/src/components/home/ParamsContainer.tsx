@@ -16,13 +16,6 @@ const ParamsHeader: React.FC = () => {
     )
 }
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
 interface ParamsRowProps {
     index: number,
     paramKey: string | null,

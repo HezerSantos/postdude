@@ -3,14 +3,6 @@ import RequestTab from "./RequestTab";
 import { FaPlus } from "react-icons/fa6";
 
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
-
 interface RequestTabContainerProps {
     requestTabs: Map<string, RequestTabType> | []
     selectedRequest: string

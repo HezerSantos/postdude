@@ -4,13 +4,6 @@ import UrlBar from "./UrlBar"
 import RequestNavigation from "./RequestNavigation"
 import ParamsContainer from "./ParamsContainer"
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
 interface RequestContainerProps {
     requestTabs: Map<string, RequestTabType>
     selectedRequest: string

@@ -1,12 +1,5 @@
 import React, { ChangeEvent, SetStateAction } from "react"
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
 interface TitleContainerProps {
     requestTabs: Map<string, RequestTabType>
     selectedRequest: string

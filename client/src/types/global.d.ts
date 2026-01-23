@@ -48,4 +48,12 @@ declare global {
         csrf: CsrfContextType | null,
         error: ErrorContextType | null
     }
+
+    interface RequestTabType {
+        id: string,
+        method: string,
+        params: {key: string | null, value: string | null}[]
+        name?: string,
+    }
+
 }

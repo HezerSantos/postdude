@@ -3,13 +3,6 @@ import "../../assets/styles/home/home.css"
 import RequestTabContainer from "../../components/home/RequestTabContainer"
 import RequestContainer from "../../components/home/RequestContainer";
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
 const req = new Map([
   ["1", { id: "1", method: "GET", name: "Untitled Request", params: [{key: null, value: null}] }],
   ["2", { id: "2", method: "POST", name: "Untitled Request", params: [{key: null, value: null}] }],

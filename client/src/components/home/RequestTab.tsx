@@ -1,13 +1,6 @@
 import { IoClose } from "react-icons/io5";
 import React, { SetStateAction } from "react";
 
-interface RequestTabType {
-    id: string,
-    method: string,
-    params: {key: string | null, value: string | null}[]
-    name?: string,
-}
-
 interface RequestTabProps {
     id: string
     method: string,
