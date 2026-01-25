@@ -33,6 +33,16 @@ function App() {
     // }
 
     // getCredentials()
+
+    const test = async() => {
+      try{
+        const res = await api.post("/api/request")
+        console.log(res)
+      } catch(e) {
+        console.error(e)
+      }
+    }
+        test()
   }, [])
 
   if(globalContext.error?.error.isError && globalContext.error?.error.status === 500){

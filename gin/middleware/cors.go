@@ -26,6 +26,6 @@ func CorsMiddleware() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		CorsHandler.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			c.Next()
-		}))
+		})).ServeHTTP(c.Writer, c.Request)
 	}
 }

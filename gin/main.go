@@ -1,7 +1,9 @@
 package main
 
 import (
+	"gin-server/controllers"
 	"gin-server/middleware"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -38,8 +40,7 @@ func main() {
 	router.Use(gin.Recovery())
 	app := router.Group("/api")
 	
-	app.POST("/request")
+	app.POST("/request", controllers.SendRequest)
 	
-
 	router.Run(":8080")
 }
