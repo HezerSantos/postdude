@@ -18,21 +18,21 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const getCredentials = async() => {
-      try{
-        await api.get(`/api/auth/public`)
-        await api.get(`/api/csrf`)
-        globalContext.csrf?.decodeCookie("__Secure-auth.csrf")
-        setIsLoading(false)
-      } catch(e){
-        const axiosError = e as AxiosError
-        if(axiosError.code === "ERR_NETWORK" || axiosError.code === "ERR_CONNECTION_REFUSED"){
-          globalContext.error?.setError({isError: true, status: 500})
-        }
-      }
-    }
+    // const getCredentials = async() => {
+    //   try{
+    //     await api.get(`/api/auth/public`)
+    //     await api.get(`/api/csrf`)
+    //     globalContext.csrf?.decodeCookie("__Secure-auth.csrf")
+    //     setIsLoading(false)
+    //   } catch(e){
+    //     const axiosError = e as AxiosError
+    //     if(axiosError.code === "ERR_NETWORK" || axiosError.code === "ERR_CONNECTION_REFUSED"){
+    //       globalContext.error?.setError({isError: true, status: 500})
+    //     }
+    //   }
+    // }
 
-    getCredentials()
+    // getCredentials()
   }, [])
 
   if(globalContext.error?.error.isError && globalContext.error?.error.status === 500){
@@ -40,7 +40,7 @@ function App() {
   }
   return (
     <>
-      {!isLoading && (
+      {isLoading && (
         <>
           {globalContext.error?.error.isError && <GlobalError /> }
           <Outlet />

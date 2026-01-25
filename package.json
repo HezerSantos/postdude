@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "fix": "find .git/objects/ -type f -empty | xargs rm; git fetch -p; git fsck --full",
-    "dev": "concurrently -k --names server,client --prefix-colors blue,magenta --timestamp-format \"[HH:mm:ss]\" \"cd go-server && air\" \"npm run dev --prefix ./client\""
+    "dev": "concurrently -k --names server,client --prefix-colors blue,magenta --timestamp-format \"[HH:mm:ss]\" \"cd gin && air\" \"npm run dev --prefix ./client\""
   },
   "keywords": [],
   "author": "",

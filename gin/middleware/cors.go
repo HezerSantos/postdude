@@ -2,6 +2,8 @@ package middleware
 
 import (
 	"github.com/rs/cors"
+	"github.com/gin-gonic/gin"
+	"net/http"
 )
 
 var allowedHeaders = []string{    
@@ -18,3 +20,12 @@ var CorsHandler = cors.New(cors.Options{
 	AllowedHeaders: allowedHeaders,
 	AllowCredentials: true,
 })
+
+
+func CorsMiddleware() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		CorsHandler.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			c.Next()
+		}))
+	}
+}

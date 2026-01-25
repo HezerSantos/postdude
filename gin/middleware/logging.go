@@ -3,6 +3,7 @@ package middleware
 import (
 	"fmt"
 	"net/http"
+	"github.com/gin-gonic/gin"
 	"time"
 )
 const (
@@ -15,7 +16,7 @@ const (
 )
 
 type ResponseRecorder struct {
-	http.ResponseWriter
+	gin.ResponseWriter
 	statusCode int
 }
 
@@ -25,10 +26,11 @@ func (rr *ResponseRecorder) WriteHeader(code int) {
 
 }
 
-func LogginMiddleware (next http.Handler) http.Handler {
-	return http.HandlerFunc(func (w http.ResponseWriter, r *http.Request) {
+func LogginMiddleware() gin.HandlerFunc {
+	return func(c *gin.Context) {
 		scheme := "http"
-
+		r := c.Request
+		w := c.Writer
 		if r.TLS != nil {
 			scheme = "https"
 		}
@@ -40,12 +42,13 @@ func LogginMiddleware (next http.Handler) http.Handler {
 		fmt.Printf("	%s %s\n", r.Method, r.RequestURI)
 
 		start := time.Now()
-		responseRecorder := ResponseRecorder{ResponseWriter: w, statusCode: http.StatusOK}
-		next.ServeHTTP(&responseRecorder, r)
+		responseRecorder := &ResponseRecorder{ResponseWriter: w, statusCode: http.StatusOK};
+		c.Writer = responseRecorder;
+		c.Next()
 
 
 		duration := time.Since(start)
 		fmt.Printf(Green+ "	Status: %d %dms" + Reset, responseRecorder.statusCode, duration.Milliseconds())
 		fmt.Println()
-	})
+	}
 }
