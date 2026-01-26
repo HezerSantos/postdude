@@ -17,7 +17,7 @@ type JsonError struct{
 	Json JsonResponseType
 }
 func ErrorHelper (c *gin.Context, j JsonError) {
-	fmt.Println(j.Message)
+	fmt.Printf("\t%s\n", j.Message)
 	c.JSON(j.Status, gin.H{
 		"msg": j.Json.Msg,
 		"code": j.Json.Code,

@@ -4,7 +4,7 @@ import RequestTabContainer from "../../components/home/RequestTabContainer"
 import RequestContainer from "../../components/home/RequestContainer";
 const init = crypto.randomUUID()
 const req = new Map([
-  [init, { id: init, method: "GET", name: "Untitled Request", params: [{key: null, value: null}], headers: [{key: null, value: null}], body: [{key: null, value: null}] }],
+  [init, { id: init, method: "GET", url: "", name: "Untitled Request", params: [{key: null, value: null}], headers: [{key: null, value: null}], body: [{key: null, value: null}] }],
 ]);
 
 

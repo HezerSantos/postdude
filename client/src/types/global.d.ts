@@ -52,6 +52,7 @@ declare global {
     interface RequestTabType {
         id: string,
         method: string,
+        url: string,
         params: {key: string | null, value: string | null}[],
         headers: {key: string | null, value: string | null}[],
         body: {key: string | null, value: string | null}[],

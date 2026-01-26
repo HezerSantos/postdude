@@ -1,4 +1,5 @@
 import React, { ChangeEvent, SetStateAction } from "react"
+import api from "../../app.config"
 
 interface UrlBarProps {
     requestTabs: Map<string, RequestTabType>
@@ -19,11 +20,43 @@ const updateRequestMethod = (e: ChangeEvent<HTMLSelectElement>, selectedRequest:
     })
 }
 
-const sendRequest = (selectedRequest: string, requestTabs: Map<string, RequestTabType>) => {
-    console.log(requestTabs.get(selectedRequest))
-}
-const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequestTabs}) => {
 
+
+const updateRequestUrl = (e: ChangeEvent<HTMLInputElement>, selectedRequest: string, setRequestTabs: React.Dispatch<SetStateAction<Map<string, RequestTabType>>>) => {
+    setRequestTabs(prev => {
+        const newRequestTabMap = new Map(prev)
+        const selectedRequestData = newRequestTabMap.get(selectedRequest)
+
+        if (selectedRequestData) {
+            const newRequestData = {...selectedRequestData, url: e.target.value}
+            newRequestTabMap.set(selectedRequest, newRequestData)
+        }
+
+        return newRequestTabMap
+    })
+}
+
+const sendRequest = async(selectedRequest: string, requestTabs: Map<string, RequestTabType>) => {
+    try{
+        const selectedRequestData = requestTabs.get(selectedRequest)
+        if (selectedRequestData) {
+            const res = await api.post("/api/request", {
+                body: selectedRequestData.body.filter(i => (i.key !== null && i.value !== null)),
+                params: selectedRequestData.params.filter(i => (i.key !== null && i.value !== null)),
+                headers: selectedRequestData.headers.filter(i => (i.key !== null && i.value !== null)),
+                method: selectedRequestData.method,
+                url: selectedRequestData.url
+            })
+
+            console.log(res)
+        }
+    } catch (e) {
+        console.error(e)
+    }
+}
+
+
+const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequestTabs}) => {
     const selectedRequestData = requestTabs.get(selectedRequest)
     return(
         <>
@@ -36,7 +69,12 @@ const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequest
                         <option value="DELETE">DELETE</option>
                     </select>
                     <div>
-                        <input className="url-string" placeholder="Enter URL or paste text"/>
+                        <input 
+                            className="url-string" 
+                            placeholder="Enter URL or paste text" 
+                            value={selectedRequestData? selectedRequestData.url : ""}
+                            onChange={(e) => updateRequestUrl(e, selectedRequest, setRequestTabs)}
+                        />
                     </div>
                 </div>
                 <button onClick={() => sendRequest(selectedRequest, requestTabs)}>
