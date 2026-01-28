@@ -36,7 +36,7 @@ const updateRequestUrl = (e: ChangeEvent<HTMLInputElement>, selectedRequest: str
     })
 }
 
-const sendRequest = async(selectedRequest: string, requestTabs: Map<string, RequestTabType>) => {
+const sendRequest = async(selectedRequest: string, requestTabs: Map<string, RequestTabType>, setRequestTabs: React.Dispatch<SetStateAction<Map<string, RequestTabType>>>) => {
     try{
         const selectedRequestData = requestTabs.get(selectedRequest)
         if (selectedRequestData) {
@@ -48,7 +48,18 @@ const sendRequest = async(selectedRequest: string, requestTabs: Map<string, Requ
                 url: selectedRequestData.url
             })
 
-            console.log(res)
+            const responseData = res.data
+            console.log(responseData)
+            setRequestTabs(prev => {
+                const newRequestTabMap = new Map(prev)
+                const selectedRequestData = newRequestTabMap.get(selectedRequest)
+
+                if (selectedRequestData) {
+                    const newRequestData = {...selectedRequestData, response: responseData}
+                    newRequestTabMap.set(selectedRequest, newRequestData)
+                }
+                return newRequestTabMap
+            })
         }
     } catch (e) {
         console.error(e)
@@ -77,7 +88,7 @@ const UrlBar: React.FC<UrlBarProps> = ({requestTabs, selectedRequest, setRequest
                         />
                     </div>
                 </div>
-                <button onClick={() => sendRequest(selectedRequest, requestTabs)}>
+                <button onClick={() => sendRequest(selectedRequest, requestTabs, setRequestTabs)}>
                     Send
                 </button>
             </div>

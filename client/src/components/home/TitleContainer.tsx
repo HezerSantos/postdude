@@ -12,12 +12,7 @@ const modifyRequestTitle = (e: ChangeEvent<HTMLInputElement>, selectedRequest: s
         const selectedRequestData = newRequestTabsMap.get(selectedRequest)
 
         if (selectedRequestData) {
-            const newRequestData = {
-                id: selectedRequestData.id,
-                method: selectedRequestData.method,
-                params: selectedRequestData.params,
-                name: e.target.value
-            }
+            const newRequestData = {...selectedRequestData, name: e.target.value}
             newRequestTabsMap.set(selectedRequest, newRequestData)
         }
 

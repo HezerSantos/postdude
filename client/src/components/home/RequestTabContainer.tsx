@@ -21,6 +21,7 @@ const addNewRequestTab = (setRequestTabs: React.Dispatch<SetStateAction<Map<stri
             params: [{key: null, value: null}],
             headers: [{key: null, value: null}],
             body: [{key: null, value: null}],
+            response: null
         }
         newRequestTabMap.set(newId, newRequest)
         return newRequestTabMap

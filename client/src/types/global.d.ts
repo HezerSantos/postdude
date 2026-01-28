@@ -56,7 +56,15 @@ declare global {
         params: {key: string | null, value: string | null}[],
         headers: {key: string | null, value: string | null}[],
         body: {key: string | null, value: string | null}[],
+        response: ResponseType | null
         name?: string,
+    }
+
+    interface ResponseType {
+        statusCode: number,
+        headers: Record<string, any>,
+        cookies: Record<string, any>,
+        requestBody: string | Record<string, any>
     }
 
 }
