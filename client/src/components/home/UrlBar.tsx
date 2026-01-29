@@ -45,7 +45,8 @@ const sendRequest = async(selectedRequest: string, requestTabs: Map<string, Requ
                 params: selectedRequestData.params.filter(i => (i.key !== null && i.value !== null)),
                 headers: selectedRequestData.headers.filter(i => (i.key !== null && i.value !== null)),
                 method: selectedRequestData.method,
-                url: selectedRequestData.url
+                url: selectedRequestData.url,
+                count: 1
             })
 
             const responseData = res.data
