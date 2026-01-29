@@ -1,4 +1,5 @@
 import React, { SetStateAction, useState } from "react"
+import JSONContainer from "./JSONContainer"
 
 interface ResponseContainerProps {
     selectedRequest: string,
@@ -7,9 +8,10 @@ interface ResponseContainerProps {
 
 interface ResponseNavigationProps {
     selectedResponseContainer: "data" | "headers" | "cookies",
-    setSelectedResponseContainer: React.Dispatch<SetStateAction<"data" | "headers" | "cookies">>
+    setSelectedResponseContainer: React.Dispatch<SetStateAction<"data" | "headers" | "cookies">>,
+    status: number | undefined
 }
-const ResponseNavigation: React.FC<ResponseNavigationProps> = ({selectedResponseContainer, setSelectedResponseContainer}) => {
+const ResponseNavigation: React.FC<ResponseNavigationProps> = ({selectedResponseContainer, setSelectedResponseContainer, status}) => {
     return(
         <>
             <nav className="response-navigation">
@@ -31,6 +33,7 @@ const ResponseNavigation: React.FC<ResponseNavigationProps> = ({selectedResponse
                 >
                     Cookies
                 </button>
+                {status && <p>Status: {status}</p>}
             </nav>
         </>
     )
@@ -82,7 +85,11 @@ const ResponseContainer: React.FC<ResponseContainerProps> = ({selectedRequest, r
                     <ResponseNavigation 
                         selectedResponseContainer={selectedResponseContainer}
                         setSelectedResponseContainer={setSelectedResponseContainer}
+                        status={selectedRequesteData?.response?.statusCode}
                     />
+                    {selectedResponseContainer === "data" && (
+                        <JSONContainer json={selectedRequesteData?.response?.requestBody}/>
+                    )}
                     {selectedResponseContainer === "headers" && (
                         <BaseResponseContainer responseData={selectedRequesteData?.response?.headers}/>
                     )}

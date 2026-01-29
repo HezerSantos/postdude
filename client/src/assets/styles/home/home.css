@@ -1,5 +1,5 @@
 .postdude-main{
-    height: 100svh;
+    min-height: 100svh;
     background-color: var(--background-primary);
 }
 
@@ -173,12 +173,18 @@
 
 .request-navigation, .response-navigation{
     display: flex;
+    align-items: center;
     gap: 1rem;
 
     & > button {
         color: rgba(183, 183, 183, 0.668);
         background-color: transparent;
         border: none;
+        padding-bottom: .5rem;
+    }
+    & > p {
+        color: orangered;
+        font-size: .9rem;
         padding-bottom: .5rem;
     }
 }
@@ -281,5 +287,29 @@
 .basic{
     & > p {
         color: white;
+    }
+}
+
+.json-view {
+    overflow: auto;
+    & * {
+        font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+        font-size: 13px;
+        font-weight: 100;
+    }
+    [role="treeitem"] > span {
+        color: rgba(121, 178, 201, 0.877);
+    }
+    & > div {
+    background-color: transparent;
+    }
+    & div[role="treeitem"] {
+        & > span:nth-of-type(1) {
+            color: rgb(255, 157, 122);
+        }
+    }
+    & span[role="button"] {
+        color: white !important;
+        font-weight: normal !important;
     }
 }
